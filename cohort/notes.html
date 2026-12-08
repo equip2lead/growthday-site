@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lessons Learned Journal</title>
+<meta name="description" content="Growth Day: your personal journal of lessons learned, notes and commitments.">
+<meta name="theme-color" content="#121729">
+<link rel="icon" href="https://growthday.cc/growing-flame.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --text:#1C2340; --muted:#5B6480; --bg:#F3F6FB; --surface:#FFFFFF; --line:#D6DDEA; --fill:#EEF0F4;
+  --ember:#E8890C; --ember-text:#A35F00; --glow:#FFC94D; --leaf:#2F855A; --danger:#B42318; --navy:#121729;
+  --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 18px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --text:#EEF1F8; --muted:#A3ACC4; --bg:#121729; --surface:#1C2340; --line:#2E3758; --fill:#252D4D; --ember-text:#FFB547; }
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 48px}
+.top{background:var(--navy);color:#fff;padding:18px 0 26px;margin-bottom:-14px}
+.top .wrap{padding-bottom:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px/1 var(--display);color:#fff;text-decoration:none}
+.brand img{width:30px;height:30px}
+.langs{display:flex;background:rgba(255,255,255,.1);border-radius:99px;padding:3px}
+.langs button{border:0;background:transparent;color:#C9D1E8;font:600 13px/1 var(--body);padding:8px 12px;border-radius:99px;cursor:pointer;min-height:36px}
+.langs button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+h1{font:700 26px/1.2 var(--display);margin:22px 0 6px;letter-spacing:-.3px}
+.lead{color:#C9D1E8;margin:0;font-size:15px}
+.card{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:18px;margin-top:14px}
+.card h2{font:700 17px/1.3 var(--display);margin:0 0 4px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--fill);color:var(--muted);font:700 12px/1 var(--body);margin-right:8px;vertical-align:2px}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 6px}
+input[type=text],input[type=tel],textarea{width:100%;background:var(--surface);color:var(--text);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:400 16px/1.45 var(--body)}
+input:focus,textarea:focus{outline:none;border-color:var(--ember);box-shadow:0 0 0 3px color-mix(in srgb,var(--ember) 22%,transparent)}
+textarea{resize:vertical;min-height:90px}
+.stars{display:flex;gap:6px}
+.stars button{border:0;background:none;font-size:34px;line-height:1;cursor:pointer;padding:4px;color:var(--line);min-width:44px;min-height:44px}
+.stars button.on{color:var(--ember)}
+.stars.sm button{font-size:24px;min-width:36px;min-height:36px;padding:2px}
+.rate-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.rate-row:first-of-type{border-top:0}
+.rate-row span{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:99px;padding:9px 14px;font:500 14px/1.2 var(--body);cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{border-color:var(--ember);background:color-mix(in srgb,var(--ember) 12%,var(--surface));color:var(--ember-text);font-weight:600}
+.area{margin-top:6px}
+.area b{display:block;font-size:15px}
+.area small{color:var(--muted)}
+.big{font:800 34px/1 var(--display);color:var(--ember)}
+.big span{font:600 15px var(--body);color:var(--muted)}
+.sl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:9px;padding:0;margin:12px 0 4px;background:linear-gradient(90deg,var(--ember) var(--p,50%),var(--fill) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--ember);box-shadow:0 3px 8px rgba(0,0,0,.2);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--ember);cursor:pointer}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:0 6px}
+.nps{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+.nps button{border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:10px 0;font:600 14px/1 var(--body);cursor:pointer;min-height:42px}
+.nps button[aria-pressed="true"]{background:var(--ember);border-color:var(--ember);color:#fff}
+.nps-l{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:14px;text-align:center;cursor:pointer;color:var(--muted);font-size:14px;margin-top:10px;display:block}
+.drop b{color:var(--ember-text)}
+.drop input{display:none}
+.files{list-style:none;padding:0;margin:10px 0 0}
+.files li{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--fill);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:14px}
+.files li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files button{border:0;background:none;color:var(--danger);font-size:18px;cursor:pointer;min-width:36px;min-height:36px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:14px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--ember)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:700 16px/1 var(--display);cursor:pointer;background:var(--ember);color:#fff;margin-top:18px;box-shadow:0 8px 18px -8px rgba(232,137,12,.7)}
+.btn:disabled{opacity:.6;cursor:default}
+.msg{margin:10px 0 0;font-size:14px}
+.msg.err{color:var(--danger)} .msg.ok{color:var(--leaf)}
+.done{text-align:center;padding:30px 18px}
+.done .ic{font-size:54px}
+.done h2{font:700 22px/1.3 var(--display);margin:10px 0 6px}
+.done a{color:var(--ember-text);font-weight:600}
+.hello{background:color-mix(in srgb,var(--ember) 10%,var(--surface));border-radius:14px;padding:12px 14px;font-size:15px}
+.req{color:var(--danger)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+select{width:100%;background:var(--surface);color:var(--text);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:400 16px/1.45 var(--body)}
+.prompts{margin:8px 0 0;padding:10px 12px;background:var(--fill);border-radius:12px;font-size:14px;color:var(--muted)}
+.prompts b{color:var(--text)}
+.wk{font:700 13px/1 var(--body);text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:22px 0 4px}
+.entry{position:relative}
+.entry .tag{display:inline-block;font:600 12px/1 var(--body);padding:6px 10px;border-radius:99px;background:color-mix(in srgb,var(--ember) 12%,var(--surface));color:var(--ember-text)}
+.entry h3{font:700 16px/1.3 var(--display);margin:10px 0 4px}
+.entry p.b{margin:6px 0 0;white-space:pre-wrap}
+.entry .acts{display:flex;gap:6px;margin-top:10px}
+.lnk{border:0;background:none;color:var(--ember-text);font:600 14px var(--body);cursor:pointer;padding:6px 4px;min-height:36px}
+.lnk.del{color:var(--danger)}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.ghost{border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:10px 14px;font:600 14px var(--body);cursor:pointer;min-height:42px}
+.empty{color:var(--muted);text-align:center;padding:10px 0}
+.ok-box{background:color-mix(in srgb,var(--leaf) 12%,var(--surface));color:var(--text);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}
+@media print{
+  body{background:#fff;color:#000} .top{background:#fff;color:#000} .lead{color:#333} .langs,.noprint,#composer,.acts{display:none!important}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid} .brand{color:#000}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="bar"><a class="brand" href="/cohort/"><img src="https://growthday.cc/growing-flame.png" alt="">Growth Day</a>
+    <div class="langs" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="fr">FR</button></div></div>
+  <h1 id="title"></h1><p class="lead" id="lead"></p>
+</div></header>
+<main class="wrap" id="main" aria-live="polite"></main>
+
+<script>
+const API = "https://vjnzvrhbzaqmzneirmjq.supabase.co/rest/v1/rpc/";
+const STORE = "https://vjnzvrhbzaqmzneirmjq.supabase.co/storage/v1/object/gd-feedback/";
+const KEY = "sb_publishable_9VeRvV8JyE7SGTz1t85XSQ_6k_Ayvkd";
+const get = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+const set = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = s => document.querySelector(s);
+
+const T = {
+  en:{ title:"My lessons & notes",
+    lead:"Your personal journal: the lessons, insights, verses and commitments you want to keep from your Growth Day journey. Come back any time to read them and see how far you have grown.",
+    hello:n=>`Welcome back, ${n}. Your entries are saved to your Growth Day account and appear in your printable growth journal.`,
+    anonInfo:"Tip: open this page on the phone where you use the Growth Day app to see, edit and print all your entries.",
+    who:"About you", name:"Your name", phone:"Your WhatsApp number", phoneHint:"With the country code, for example 237 6XX XXX XXX.",
+    newE:"New entry", editE:"Edit entry",
+    kindL:"Type of entry",
+    kinds:[["lesson","💡 Lesson learned"],["note","📝 Personal note"],["quote","📖 Key quote or scripture"],["action","🎯 Action I will take"]],
+    weekL:"Which part of the journey?", weeks:["General","Week 1","Week 2","Week 3","Week 4","Week 5","Week 6"],
+    titleL:"Title (optional)", titlePh:"For example: Small steps are not small",
+    bodyL:"Your entry",
+    prompts:{
+      lesson:"<b>Guiding questions:</b> What did I learn? Why does it matter to me? How will it change the way I live or lead?",
+      note:"<b>Guiding questions:</b> What stood out to me today? What am I thinking about, praying about or wrestling with?",
+      quote:"<b>Guiding questions:</b> Which sentence or verse spoke to me? Where is it from? What does it mean for me now?",
+      action:"<b>Guiding questions:</b> What exactly will I do? When will I start? Who will hold me accountable?" },
+    upload:"<b>Add photos or a PDF</b> of your handwritten notes<br><small>Up to 5 files, 10 MB each</small>", tooBig:"This file is too big (10 MB maximum).", badType:"Please choose a photo (JPG, PNG) or a PDF.", tooMany:"5 files maximum.",
+    save:"Save entry", update:"Save changes", cancel:"Cancel", saving:"Saving…", uploading:(i,n)=>`Uploading file ${i} of ${n}…`,
+    needName:"Please write your name and your WhatsApp number.", needBody:"Write something or add a photo before saving.", err:"Something went wrong. Check your connection and try again.",
+    savedOk:"✅ Saved. Thank you! You can add another entry.", mine:"My entries", none:"No entry yet. Your first lesson is waiting to be written.",
+    edit:"Edit", del:"Delete", confirmDel:"Delete this entry?", print:"Print / save as PDF", count:n=>`${n} ${n===1?"entry":"entries"}`,
+    priv:"🔒 Dr. Denis and the Growth Day team can read your entries to encourage you. They are never shared publicly.",
+    evalLink:"Also share your experience in the final evaluation →", back:"Back to the Growth Day app", file:"file" },
+  fr:{ title:"Mes leçons & notes",
+    lead:"Votre journal personnel : les leçons, découvertes, versets et engagements que vous voulez garder de votre parcours Growth Day. Revenez quand vous voulez pour les relire et voir le chemin parcouru.",
+    hello:n=>`Bon retour, ${n}. Vos notes sont enregistrées sur votre compte Growth Day et apparaissent dans votre journal de croissance imprimable.`,
+    anonInfo:"Astuce : ouvrez cette page sur le téléphone où vous utilisez l'application Growth Day pour voir, modifier et imprimer toutes vos notes.",
+    who:"Vous", name:"Votre nom", phone:"Votre numéro WhatsApp", phoneHint:"Avec l'indicatif du pays, par exemple 237 6XX XXX XXX.",
+    newE:"Nouvelle note", editE:"Modifier la note",
+    kindL:"Type de note",
+    kinds:[["lesson","💡 Leçon apprise"],["note","📝 Note personnelle"],["quote","📖 Citation ou verset clé"],["action","🎯 Action que je vais mener"]],
+    weekL:"Quelle partie du parcours ?", weeks:["Général","Semaine 1","Semaine 2","Semaine 3","Semaine 4","Semaine 5","Semaine 6"],
+    titleL:"Titre (facultatif)", titlePh:"Par exemple : Les petits pas ne sont pas petits",
+    bodyL:"Votre note",
+    prompts:{
+      lesson:"<b>Questions pour vous guider :</b> Qu'ai-je appris ? Pourquoi est-ce important pour moi ? Comment cela va-t-il changer ma façon de vivre ou de diriger ?",
+      note:"<b>Questions pour vous guider :</b> Qu'est-ce qui m'a marqué aujourd'hui ? À quoi est-ce que je réfléchis, pour quoi est-ce que je prie ?",
+      quote:"<b>Questions pour vous guider :</b> Quelle phrase ou quel verset m'a parlé ? D'où vient-il ? Que signifie-t-il pour moi aujourd'hui ?",
+      action:"<b>Questions pour vous guider :</b> Que vais-je faire exactement ? Quand vais-je commencer ? Qui me rendra des comptes ?" },
+    upload:"<b>Ajoutez des photos ou un PDF</b> de vos notes manuscrites<br><small>Jusqu'à 5 fichiers, 10 Mo chacun</small>", tooBig:"Ce fichier est trop lourd (10 Mo maximum).", badType:"Choisissez une photo (JPG, PNG) ou un PDF.", tooMany:"5 fichiers maximum.",
+    save:"Enregistrer la note", update:"Enregistrer les modifications", cancel:"Annuler", saving:"Enregistrement…", uploading:(i,n)=>`Envoi du fichier ${i} sur ${n}…`,
+    needName:"Écrivez votre nom et votre numéro WhatsApp.", needBody:"Écrivez quelque chose ou ajoutez une photo avant d'enregistrer.", err:"Un problème est survenu. Vérifiez votre connexion et réessayez.",
+    savedOk:"✅ Enregistré. Merci ! Vous pouvez ajouter une autre note.", mine:"Mes notes", none:"Aucune note pour l'instant. Votre première leçon attend d'être écrite.",
+    edit:"Modifier", del:"Supprimer", confirmDel:"Supprimer cette note ?", print:"Imprimer / enregistrer en PDF", count:n=>`${n} note${n>1?"s":""}`,
+    priv:"🔒 Le Dr Denis et l'équipe Growth Day peuvent lire vos notes pour vous encourager. Elles ne sont jamais partagées publiquement.",
+    evalLink:"Partagez aussi votre expérience dans l'évaluation finale →", back:"Revenir à l'application Growth Day", file:"fichier" },
+};
+const qs = new URLSearchParams(location.search);
+let lang = qs.get("lang") === "fr" || qs.get("lang") === "en" ? qs.get("lang") : (get("gd_lang") === "fr" ? "fr" : (navigator.language||"").startsWith("fr") ? "fr" : "en");
+const token = get("gd_token");
+let me = null, notes = [];
+const blank = () => ({ id:null, kind:"lesson", title:"", body:"", files:[] });
+let E = blank(), pending = [], who = { name:get("gd_notes_name")||"", phone:get("gd_notes_phone")||"" }, flash = "";
+const t = () => T[lang];
+
+async function rpc(fn, args){
+  const r = await fetch(API + fn, {method:"POST", headers:{"Content-Type":"application/json", apikey:KEY, Authorization:"Bearer "+KEY}, body:JSON.stringify(args)});
+  const txt = await r.text(); let d = null; try{ d = txt ? JSON.parse(txt) : null; }catch(e){}
+  if(!r.ok) throw new Error((d && d.message) || "network");
+  return d;
+}
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)));
+const OK_TYPES = ["image/jpeg","image/png","image/webp","image/heic","image/heif","application/pdf"];
+async function upload(file){
+  const ext = (file.name.split(".").pop() || "").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5) || (file.type === "application/pdf" ? "pdf" : "jpg");
+  const base = file.name.replace(/\.[^.]*$/,"").normalize("NFD").replace(/[^A-Za-z0-9_-]+/g,"-").replace(/^-+|-+$/g,"").slice(0,50) || "note";
+  const path = `${uuid()}/${base}.${ext}`;
+  const r = await fetch(STORE + path, {method:"POST", headers:{apikey:KEY, Authorization:"Bearer "+KEY, "Content-Type": file.type || "application/octet-stream", "x-upsert":"false"}, body:file});
+  if(!r.ok) throw new Error("upload");
+  return {path, name:file.name.slice(0,120), type:file.type, size:file.size};
+}
+
+function entryCard(n){
+  const T_ = t(), k = T_.kinds.find(x => x[0] === n.kind) || T_.kinds[1];
+  const dt = n.created_at ? new Date(n.created_at).toLocaleDateString(lang==="fr"?"fr-FR":"en-GB",{day:"numeric",month:"long",year:"numeric"}) : "";
+  return `<article class="card entry"><span class="tag">${k[1]}</span>${dt ? ` <small class="hint">${dt}</small>` : ""}
+    ${n.title ? `<h3>${esc(n.title)}</h3>` : ""}${n.body ? `<p class="b">${esc(n.body)}</p>` : ""}
+    ${(n.files||[]).length ? `<p class="hint" style="margin:8px 0 0">📎 ${n.files.map(f => esc(f.name)).join(" · ")}</p>` : ""}
+    <div class="acts"><button class="lnk" data-edit="${n.id}">${T_.edit}</button><button class="lnk del" data-del="${n.id}">${T_.del}</button></div></article>`;
+}
+function render(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  $("#title").textContent = t().title; $("#lead").textContent = t().lead;
+  const T_ = t();
+  $("#main").innerHTML = `
+  ${me ? `<p class="hello card noprint">👋 ${esc(T_.hello((me.name||"").split(/\s+/)[0]))}</p>`
+       : `<section class="card noprint"><h2>${T_.who}</h2>
+    <label class="f" for="nm">${T_.name} <span class="req">*</span></label><input type="text" id="nm" autocomplete="name" maxlength="120" value="${esc(who.name)}">
+    <label class="f" for="ph">${T_.phone} <span class="req">*</span></label><input type="tel" id="ph" autocomplete="tel" inputmode="tel" maxlength="20" value="${esc(who.phone)}">
+    <p class="hint" style="margin-top:6px">${T_.phoneHint}</p><p class="hint" style="margin:0">${T_.anonInfo}</p></section>`}
+  <p class="hint noprint" style="margin:14px 2px 0">${T_.priv}</p>
+  ${flash ? `<p class="ok-box noprint" role="status">${flash}</p>` : ""}
+  <section class="card" id="composer"><h2>${E.id ? T_.editE : T_.newE}</h2>
+    <label class="f">${T_.kindL}</label>
+    <div class="seg" role="radiogroup">${T_.kinds.map(([k,l]) => `<button type="button" class="chip" role="radio" aria-pressed="${E.kind===k}" data-kind="${k}">${l}</button>`).join("")}</div>
+    <label class="f" for="ttl">${T_.titleL}</label><input type="text" id="ttl" maxlength="160" placeholder="${esc(T_.titlePh)}" value="${esc(E.title)}">
+    <label class="f" for="body">${T_.bodyL}</label>
+    <p class="prompts" id="prompt">${T_.prompts[E.kind]}</p>
+    <textarea id="body" rows="7" maxlength="8000" style="margin-top:8px">${esc(E.body)}</textarea>
+    <label class="drop" for="file">${T_.upload}<input type="file" id="file" accept="image/*,application/pdf" multiple></label>
+    <ul class="files">${E.files.map((f,i)=>`<li><span>📎 ${esc(f.name)}</span><button type="button" data-rmf="${i}" aria-label="✕">✕</button></li>`).join("")}${pending.map((f,i)=>`<li><span>📎 ${esc(f.name)}</span><button type="button" data-rmp="${i}" aria-label="✕">✕</button></li>`).join("")}</ul>
+    <p class="msg err" id="msg" role="alert"></p>
+    <button class="btn" id="save">${E.id ? T_.update : T_.save}</button>
+    ${E.id ? `<button class="ghost" id="cancel" style="width:100%;margin-top:8px">${T_.cancel}</button>` : ""}
+  </section>
+  ${me ? `<div class="row2" style="margin-top:24px"><h2 style="font:700 20px var(--display);margin:0">${T_.mine} <span class="hint">· ${T_.count(notes.length)}</span></h2>
+      ${notes.length ? `<button class="ghost noprint" id="print">🖨️ ${T_.print}</button>` : ""}</div>
+    ${notes.length ? notes.slice().sort((a,b) => String(b.created_at||"9").localeCompare(String(a.created_at||"9"))).map(entryCard).join("") : `<p class="card empty">${T_.none}</p>`}` : ""}
+  <p class="noprint" style="text-align:center;margin-top:26px"><a href="/cohort/feedback.html?lang=${lang}" style="color:var(--ember-text);font-weight:600">${T_.evalLink}</a></p>
+  <p class="noprint" style="text-align:center"><a href="/cohort/" style="color:var(--muted)">${T_.back}</a></p>`;
+  bind();
+}
+function collect(){
+  const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; };
+  if(v("ttl") !== undefined) E.title = v("ttl"); if(v("body") !== undefined) E.body = v("body"); 
+  if(v("nm") !== undefined) who.name = v("nm").trim(); if(v("ph") !== undefined) who.phone = v("ph").trim();
+}
+const rerender = () => { collect(); const y = window.scrollY; render(); window.scrollTo(0, y); };
+function bind(){
+  document.querySelectorAll("[data-kind]").forEach(b => b.onclick = () => {
+    E.kind = b.dataset.kind; document.querySelectorAll("[data-kind]").forEach(x => x.setAttribute("aria-pressed", x.dataset.kind === E.kind));
+    $("#prompt").innerHTML = t().prompts[E.kind];
+  });
+  $("#file").onchange = e => {
+    const m = $("#msg"); m.textContent = "";
+    for(const f of e.target.files){
+      if(E.files.length + pending.length >= 5){ m.textContent = t().tooMany; break; }
+      if(f.size > 10*1024*1024){ m.textContent = t().tooBig; continue; }
+      if(f.type && !OK_TYPES.includes(f.type)){ m.textContent = t().badType; continue; }
+      pending.push(f);
+    }
+    rerender();
+  };
+  document.querySelectorAll("[data-rmp]").forEach(b => b.onclick = () => { pending.splice(+b.dataset.rmp,1); rerender(); });
+  document.querySelectorAll("[data-rmf]").forEach(b => b.onclick = () => { E.files.splice(+b.dataset.rmf,1); rerender(); });
+  document.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => {
+    const n = notes.find(x => x.id === b.dataset.edit); if(!n) return;
+    E = { id:n.id, kind:n.kind, title:n.title||"", body:n.body||"", files:(n.files||[]).slice() }; pending = []; flash = "";
+    render(); $("#composer").scrollIntoView({behavior:"smooth"});
+  });
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+    if(!confirm(t().confirmDel)) return;
+    try{ await rpc("gd_notes_delete", {p_token: token, p_id: b.dataset.del}); notes = notes.filter(x => x.id !== b.dataset.del); if(E.id === b.dataset.del) E = blank(); rerender(); }
+    catch(e){ alert(t().err); }
+  });
+  const c = $("#cancel"); if(c) c.onclick = () => { E = blank(); pending = []; render(); };
+  const p = $("#print"); if(p) p.onclick = () => window.print();
+  $("#save").onclick = save;
+}
+async function save(){
+  collect(); flash = "";
+  const m = $("#msg"), b = $("#save"); m.textContent = "";
+  if(!me && (!who.name || who.phone.replace(/\D/g,"").length < 8)){ m.textContent = t().needName; document.getElementById("nm").focus(); return; }
+  if(!E.body.trim() && !E.files.length && !pending.length){ m.textContent = t().needBody; $("#body").focus(); return; }
+  b.disabled = true; b.textContent = t().saving;
+  try{
+    for(let i=0; i<pending.length; i++){ b.textContent = t().uploading(i+1, pending.length); E.files.push(await upload(pending[i])); }
+    pending = [];
+    const p = { id:E.id, lang, kind:E.kind, title:E.title.trim(), body:E.body.trim(), files:E.files, name:who.name, phone:who.phone.replace(/\D/g,"") };
+    const r = await rpc("gd_notes_save", {p_token: me ? token : null, p});
+    if(!me){ set("gd_notes_name", who.name); set("gd_notes_phone", who.phone); }
+    if(me){
+      const old = notes.find(x => x.id === (p.id || r.id)); const row = { id:p.id || r.id, kind:p.kind, title:p.title, body:p.body, files:p.files, created_at: old ? old.created_at : new Date().toISOString() };
+      const i = notes.findIndex(x => x.id === (p.id || r.id)); if(i >= 0) notes[i] = row; else notes.push(row);
+    }
+    E = blank(); flash = t().savedOk; render(); window.scrollTo({top:0, behavior:"smooth"});
+  }catch(e){
+    b.disabled = false; b.textContent = E.id ? t().update : t().save; m.textContent = t().err;
+  }
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { collect(); lang = b.dataset.lang; set("gd_lang", lang); flash = ""; render(); });
+
+(async () => {
+  if(token && /^[0-9a-f-]{36}$/i.test(token)){
+    try{
+      me = await rpc("gd_notes_me", {p_token: token});
+      if(me){ notes = me.notes || []; if(!qs.get("lang") && me.lang) lang = me.lang === "fr" ? "fr" : "en"; }
+    }catch(e){ me = null; }
+  }
+  render();
+})();
+</script>
+</body>
+</html>
