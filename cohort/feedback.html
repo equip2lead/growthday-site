@@ -5,20 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Growth Day Evaluation</title>
 <meta name="description" content="Growth Day 6-week cohort: final evaluation and feedback.">
-<meta name="theme-color" content="#121729">
+<meta name="theme-color" content="#FCFAF5">
 <link rel="icon" href="https://growthday.cc/growing-flame.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Lora:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --text:#1C2340; --muted:#5B6480; --bg:#F3F6FB; --surface:#FFFFFF; --line:#D6DDEA; --fill:#EEF0F4;
-  --ember:#E8890C; --ember-text:#A35F00; --glow:#FFC94D; --leaf:#2F855A; --danger:#B42318; --navy:#121729;
-  --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;
-  --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 18px rgba(16,24,40,.06);
+  --text:#161616; --muted:#5E5A52; --bg:#FCFAF5; --surface:#FFFFFF; --line:#ECE6DC; --fill:#F2EDE4;
+  --ember:#E8890C; --ember-text:#9A5B00; --glow:#F9B233; --leaf:#2F7D4F; --danger:#B42318; --navy:#161616;
+  --display:"Poppins","Segoe UI",system-ui,sans-serif; --body:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --shadow:0 1px 2px rgba(22,22,22,.04),0 6px 18px rgba(22,22,22,.05);
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){ --text:#EEF1F8; --muted:#A3ACC4; --bg:#121729; --surface:#1C2340; --line:#2E3758; --fill:#252D4D; --ember-text:#FFB547; }
-}
+
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--text);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
@@ -87,6 +85,18 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .jl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);border:1.5px dashed var(--ember)}
 .jl .ic{font-size:30px}.jl small{color:var(--muted);font-size:14px}.jl .go{margin-left:auto;font-size:22px;color:var(--ember-text)}
+
+/* Growth Day 2.0 look */
+.top{background:var(--bg);color:var(--text);padding:16px 0 18px;margin-bottom:0;border-bottom:1px solid var(--line)}
+.brand{color:var(--text)}
+.langs{background:#fff;border:1px solid var(--line)}
+.langs button{color:var(--muted)}
+.langs button[aria-pressed="true"]{background:var(--text);color:#fff}
+h1{font-weight:800;letter-spacing:-.4px}
+.lead{color:var(--muted)}
+.btn{color:#161616}
+.hello{background:color-mix(in srgb,var(--glow) 18%,#fff)}
+.prompts{font-family:var(--body)}
 </style>
 </head>
 <body>

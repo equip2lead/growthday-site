@@ -1177,6 +1177,9 @@ input[type=range].c2-range{-webkit-appearance:none;appearance:none;width:100%;he
 @media (min-width:900px){.ls-stages .arc{grid-template-columns:repeat(6,1fr)}.arc-photo{height:280px}}
 .have-acc{margin-top:18px;color:var(--muted);font-size:15px}
 .acc-note{margin-top:10px;background:color-mix(in srgb,var(--glow) 22%,#fff);border-radius:12px;padding:10px 14px;font-size:15px}
+.jswitch{display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:14px;padding:4px;gap:4px;margin-bottom:18px}
+.jswitch button{border:0;background:transparent;border-radius:11px;min-height:42px;font:600 15px var(--body);color:var(--muted);cursor:pointer}
+.jswitch button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(22,22,22,.08)}
 /* ---------- Growth Day 2.0 look ---------- */
 body{background:var(--bg)}
 h1,h2,h3,.hello{letter-spacing:-.01em}
@@ -1280,7 +1283,7 @@ en:{
   scLow:"Not yet", scHigh:"Thriving", repDays:"of 42 days", repGrowth:"growth",
   prTitle:"Print or save as PDF", prJournal:"My growth journal", prJournalSub:"Your plan, daily answers, scores, books and story, ready to print or save as PDF.",
   prBlank:"Blank 1% tracker", prBlankSub:"A paper version of the 42 days, to fill by hand.", prBtn:"Print / PDF",
-  prNotes:"My lessons learned journal", prNotesSub:"Write your lessons, notes, key verses and commitments, or add photos of your notebook.", prOpen:"Open", jNotes:"My lessons learned", jNotesK:{lesson:"💡 Lesson",note:"📝 Note",quote:"📖 Quote",action:"🎯 Action"},
+  prNotes:"My lessons learned journal", prNotesSub:"Write your lessons, notes, key verses and commitments, or add photos of your notebook.", prOpen:"Open", jNotes:"My lessons learned", jNotesK:{lesson:"💡 Lesson",note:"📝 Note",quote:"📖 Quote",action:"🎯 Action",prayer:"🙏 Prayer",win:"🏆 Win"},
   jTitle:"My Growth Journal", jCohort:"Growth Day Cohort · 6 weeks", jPlan:"My growth plan", jScores:"Weekly Growth Scores", jLog:"Daily 1% log",
   jDay:"Day", jLesson:"Teaching", jWeek:"Week", jLearned:"What I learned", jLib:"Books", jCrs:"Courses & activities", jStory:"My story",
   jPrinted:"Printed on", jBlankTitle:"My 1% Tracker", jBlankHow:"Each evening, tick each area where you took your 1% and write one line. Every Sunday, give yourself a score from 1 to 10.",
@@ -1301,8 +1304,8 @@ en:{
 
   tab_notes:"My notes", ntTitle:"My lessons & notes", ntSub:"Your personal journal: the lessons, insights, verses and commitments you want to keep. Come back any time to read them and see how far you have grown.",
   ntPriv:"🔒 Dr. Denis and the Growth Day team can read your entries to encourage you. They are never shared publicly.",
-  ntNew:"Add an entry", ntEdit:"Edit entry", ntKinds:[["lesson","💡 Lesson learned"],["note","📝 Personal note"],["quote","📖 Quote or scripture"],["action","🎯 Action I will take"]],
-  ntTitleL:"Title (optional)", ntBodyL:"Write your entry", ntPh:{lesson:"What did I learn? Why does it matter? How will it change the way I live or lead?",note:"What stood out to me? What am I thinking or praying about?",quote:"Which sentence or verse spoke to me, and what does it mean for me now?",action:"What exactly will I do, when will I start, and who will hold me accountable?"},
+  ntNew:"Add an entry", ntEdit:"Edit entry", ntKinds:[["lesson","💡 Lesson learned"],["note","📝 Personal note"],["quote","📖 Quote or scripture"],["action","🎯 Action I will take"],["prayer","🙏 Prayer & gratitude"],["win","🏆 A win / answered prayer"]],
+  ntTitleL:"Title (optional)", ntBodyL:"Write your entry", ntPh:{lesson:"What did I learn? Why does it matter? How will it change the way I live or lead?",note:"What stood out to me? What am I thinking or praying about?",quote:"Which sentence or verse spoke to me, and what does it mean for me now?",action:"What exactly will I do, when will I start, and who will hold me accountable?",prayer:"What am I praying for? What am I thankful for today?",win:"What went well? What prayer was answered? Celebrate it."},
   ntFiles:"📷 Add photos or a PDF of your notebook", ntSave:"Save", ntCancel:"Cancel", ntSaving:"Saving…", ntUp:(i,n)=>`Uploading ${i}/${n}…`, ntEmpty:"Write something or add a photo first.",
   ntBig:"10 MB maximum per file.", ntMax:"5 files maximum.", ntErr:"Could not save. Check your connection and try again.", ntOk:"✅ Saved.",
   ntMine:n=>`My entries (${n})`, ntNone:"No entry yet. Your first lesson is waiting to be written.", ntDel:"Delete", ntDelQ:"Delete this entry?", ntEditB:"Edit", ntLoading:"Loading your notes…",
@@ -1448,7 +1451,7 @@ fr:{
   scLow:"Pas encore", scHigh:"Épanoui", repDays:"jours sur 42", repGrowth:"de croissance",
   prTitle:"Imprimer ou enregistrer en PDF", prJournal:"Mon journal de croissance", prJournalSub:"Votre plan, vos réponses du jour, vos bilans, vos livres et votre histoire, prêts à imprimer ou à enregistrer en PDF.",
   prBlank:"Suivi 1 % vierge", prBlankSub:"Une version papier des 42 jours, à remplir à la main.", prBtn:"Imprimer / PDF",
-  prNotes:"Mon journal de leçons apprises", prNotesSub:"Écrivez vos leçons, notes, versets clés et engagements, ou ajoutez des photos de votre carnet.", prOpen:"Ouvrir", jNotes:"Mes leçons apprises", jNotesK:{lesson:"💡 Leçon",note:"📝 Note",quote:"📖 Citation",action:"🎯 Action"},
+  prNotes:"Mon journal de leçons apprises", prNotesSub:"Écrivez vos leçons, notes, versets clés et engagements, ou ajoutez des photos de votre carnet.", prOpen:"Ouvrir", jNotes:"Mes leçons apprises", jNotesK:{lesson:"💡 Leçon",note:"📝 Note",quote:"📖 Citation",action:"🎯 Action",prayer:"🙏 Prière",win:"🏆 Victoire"},
   jTitle:"Mon journal de croissance", jCohort:"Cohorte Growth Day · 6 semaines", jPlan:"Mon plan de croissance", jScores:"Bilans de la semaine", jLog:"Journal du 1 % quotidien",
   jDay:"Jour", jLesson:"Enseignement", jWeek:"Semaine", jLearned:"Ce que j'ai appris", jLib:"Livres", jCrs:"Formations & activités", jStory:"Mon histoire",
   jPrinted:"Imprimé le", jBlankTitle:"Mon suivi 1 %", jBlankHow:"Chaque soir, cochez chaque domaine où vous avez fait votre 1 % et écrivez une ligne. Chaque dimanche, donnez-vous une note de 1 à 10.",
@@ -1469,8 +1472,8 @@ fr:{
 
   tab_notes:"Mes notes", ntTitle:"Mes leçons & notes", ntSub:"Votre journal personnel : les leçons, découvertes, versets et engagements que vous voulez garder. Revenez quand vous voulez pour les relire et voir le chemin parcouru.",
   ntPriv:"🔒 Le Dr Denis et l'équipe Growth Day peuvent lire vos notes pour vous encourager. Elles ne sont jamais partagées publiquement.",
-  ntNew:"Ajouter une note", ntEdit:"Modifier la note", ntKinds:[["lesson","💡 Leçon apprise"],["note","📝 Note personnelle"],["quote","📖 Citation ou verset"],["action","🎯 Action que je vais mener"]],
-  ntTitleL:"Titre (facultatif)", ntBodyL:"Écrivez votre note", ntPh:{lesson:"Qu'ai-je appris ? Pourquoi est-ce important ? Comment cela va-t-il changer ma façon de vivre ou de diriger ?",note:"Qu'est-ce qui m'a marqué ? À quoi est-ce que je réfléchis, pour quoi est-ce que je prie ?",quote:"Quelle phrase ou quel verset m'a parlé, et que signifie-t-il pour moi aujourd'hui ?",action:"Que vais-je faire exactement, quand vais-je commencer, et qui me rendra des comptes ?"},
+  ntNew:"Ajouter une note", ntEdit:"Modifier la note", ntKinds:[["lesson","💡 Leçon apprise"],["note","📝 Note personnelle"],["quote","📖 Citation ou verset"],["action","🎯 Action que je vais mener"],["prayer","🙏 Prière & gratitude"],["win","🏆 Une victoire / prière exaucée"]],
+  ntTitleL:"Titre (facultatif)", ntBodyL:"Écrivez votre note", ntPh:{lesson:"Qu'ai-je appris ? Pourquoi est-ce important ? Comment cela va-t-il changer ma façon de vivre ou de diriger ?",note:"Qu'est-ce qui m'a marqué ? À quoi est-ce que je réfléchis, pour quoi est-ce que je prie ?",quote:"Quelle phrase ou quel verset m'a parlé, et que signifie-t-il pour moi aujourd'hui ?",action:"Que vais-je faire exactement, quand vais-je commencer, et qui me rendra des comptes ?",prayer:"Pour quoi est-ce que je prie ? Pour quoi suis-je reconnaissant aujourd'hui ?",win:"Qu'est-ce qui a bien marché ? Quelle prière a été exaucée ? Célébrez-le."},
   ntFiles:"📷 Ajouter des photos ou un PDF de votre carnet", ntSave:"Enregistrer", ntCancel:"Annuler", ntSaving:"Enregistrement…", ntUp:(i,n)=>`Envoi ${i}/${n}…`, ntEmpty:"Écrivez quelque chose ou ajoutez une photo d'abord.",
   ntBig:"10 Mo maximum par fichier.", ntMax:"5 fichiers maximum.", ntErr:"Impossible d'enregistrer. Vérifiez votre connexion et réessayez.", ntOk:"✅ Enregistré.",
   ntMine:n=>`Mes notes (${n})`, ntNone:"Aucune note pour l'instant. Votre première leçon attend d'être écrite.", ntDel:"Supprimer", ntDelQ:"Supprimer cette note ?", ntEditB:"Modifier", ntLoading:"Chargement de vos notes…",
@@ -1587,6 +1590,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const $ = s => document.querySelector(s);
 const root = $("#root");
 let lang = store.get("gd_lang") || ((navigator.language||"").startsWith("fr") ? "fr" : "en");
+{ const ql = new URLSearchParams(location.search).get("lang"); if(ql === "fr" || ql === "en"){ lang = ql; try{ store.set("gd_lang", ql); }catch(e){} } }
 const t = () => T[lang];
 
 async function rpc(fn, args){
@@ -2340,6 +2344,8 @@ function loginForm(){
       <button class="link" id="forgot" type="button">${T_.forgotBtn}</button>
       <p class="have-acc">${lang==="fr"?"Nouveau ici ?":"New here?"} <button class="link" id="toJoin" type="button">${lang==="fr"?"Rejoindre le programme":"Join the cohort"}</button></p></div>`;
   root.innerHTML = authShell(inner, 0, `<button class="btn btn-primary" id="next">${T_.signIn}</button>`);
+  { const g = (() => { try{ return sessionStorage.getItem("gd_go"); }catch(e){ return null; } })(); const h = document.querySelector(".auth-body h1");
+    if(g && h){ const n = document.createElement("p"); n.className = "acc-note"; n.textContent = g === "notes" ? (lang==="fr" ? "Connectez-vous pour ouvrir vos leçons & notes." : "Sign in to open your lessons & notes.") : (lang==="fr" ? "Connectez-vous pour donner votre avis." : "Sign in to share your feedback."); h.after(n); } }
   $("#forgot").onclick = () => forgotForm({code:$("#code").value, phone:$("#phone").value});
   const tj = $("#toJoin"); if(tj) tj.onclick = () => { draft.step = 1; joinForm(); };
   bindLang(loginForm);
@@ -2386,8 +2392,11 @@ async function boot(){
   document.body.classList.remove("is-land","is-auth");
   if(/[?&]pay=return/.test(location.search) && store.get("gd_token")) return payReturn();
   if(/[?&]pay=cancel/.test(location.search)){ history.replaceState(null, "", location.pathname); PAY_BANNER = t().pbNo; }
+  { const g = new URLSearchParams(location.search).get("go"); if(g === "notes" || g === "feedback"){ try{ sessionStorage.setItem("gd_go", g); }catch(e){} history.replaceState(null, "", location.pathname); } }
+  const GO = (() => { try{ return sessionStorage.getItem("gd_go"); }catch(e){ return null; } })();
   const tok = store.get("gd_token");
-  if(!tok) return welcome();
+  if(!tok) return GO ? loginForm() : welcome();
+  if(GO === "feedback"){ try{ sessionStorage.removeItem("gd_go"); }catch(e){} location.href = "/cohort/feedback.html?lang=" + lang; return; }
   root.innerHTML = `<div class="wrap stack-lg" aria-busy="true" aria-label="${t().loading}"><div class="sk-row"><div><i class="sk" style="width:90px;height:12px"></i><i class="sk" style="width:140px;height:24px;margin-top:8px"></i></div><i class="sk" style="width:42px;height:42px;border-radius:50%"></i></div><i class="sk" style="height:190px;border-radius:24px"></i><i class="sk" style="height:120px;border-radius:22px"></i><i class="sk" style="height:220px;border-radius:22px"></i></div>`;
   try{
     me = await rpc("gd_me", {p_token: tok});
@@ -2401,6 +2410,7 @@ async function boot(){
     try{ store.set("gd_me_cache", JSON.stringify(me)); }catch(e){}
     cardDay = null;
     if(location.hash === "#how"){ await loadOnb(); tab = "how"; }
+    if(GO === "notes"){ try{ sessionStorage.removeItem("gd_go"); }catch(e){} tab = "notes"; NT = null; renderApp(); offlineBar(); flushPending(); return; }
     // everyone sees the onboarding once on each device, existing accounts included
     if(!store.get("gd_onb_done") && location.hash !== "#how"){ onboard(0, () => { renderApp(); offlineBar(); flushPending(); }); setTimeout(prefetchAudio, 1500); return; }
     renderApp(); offlineBar(); flushPending(); setTimeout(prefetchAudio, 1500);
@@ -2477,7 +2487,7 @@ function renderApp(){
   if(tab === "plan") body = viewPlan();
   const icon = TAB_ICON;
   root.innerHTML = `<div class="shell tab-${tab}">${sidebar()}<div class="wrap stack-lg">${appHeader()}<div class="cols"><div class="col-main stack-lg">${tab === "today" ? payBanner() : ""}${body}</div><aside class="col-rail stack-lg" id="rail"></aside></div>${credit()}</div></div>
-    <nav class="tabs" aria-label="Main"><div>${["today","card","plan","journey","me"].map(k=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':""}>${k==="today"?TAB_ICON.fire:icon[k]}${tabLabel(k)}</button>`).join("")}</div></nav>`;
+    <nav class="tabs" aria-label="Main"><div>${["today","card","plan","journey","me"].map(k=>`<button data-tab="${k}" ${tab===k||(k==="journey"&&tab==="notes")?'aria-current="page"':""}>${k==="today"?TAB_ICON.fire:icon[k]}${tabLabel(k)}</button>`).join("")}</div></nav>`;
   if(DESK.matches){ const rail = $("#rail"); document.querySelectorAll(".col-main .rail-able").forEach(el => rail.appendChild(el)); }
   bindLang(renderApp);
   document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; cardDay = null; viewDay = null; cardEdit = false; cardArea = null; renderApp(); window.scrollTo(0,0); });
@@ -3356,7 +3366,7 @@ function viewJourney(){
       ${me.scores.map(s=>`<tr><td>${s.week}</td><td>${s.score1}/10</td><td>${s.score2}/10</td></tr>`).join("")}</tbody></table></div>`
     : `<p class="muted">${t().noScores}</p>`;
   const report = me.day >= 36 ? reportBlock() : "";
-  return `${report}${stagesBlock()}<button class="panel score-entry nt-entry" data-tabgo="notes"><span class="se-ic">${TAB_ICON.notes}</span><span><b>${t().ntTitle}</b><small>${t().ntCardSub}</small></span><span class="pg-arrow">→</span></button>${me.day >= 1 ? daysList() : ""}<button class="panel score-entry" data-tabgo="score"><span class="se-ic">${TAB_ICON.score}</span><span><b>${t().tab_score}</b><small>${t().scSub}</small></span><span class="pg-arrow">→</span></button>
+  return `${jSwitch("journey")}${report}${stagesBlock()}${me.day >= 1 ? daysList() : ""}<button class="panel score-entry" data-tabgo="score"><span class="se-ic">${TAB_ICON.score}</span><span><b>${t().tab_score}</b><small>${t().scSub}</small></span><span class="pg-arrow">→</span></button>
     <section class="stack"><h1>${t().journey}</h1>
     <div class="panel">${me.day >= 1 ? flameGrid() : `<p class="muted">${t().starts(fmtDate(me.start_date))}</p>`}
       <div class="legend">
@@ -3439,6 +3449,10 @@ async function ntUpload(file){
   if(!r.ok) throw new Error("upload");
   return {path, name:file.name.slice(0,120), type:file.type, size:file.size};
 }
+function jSwitch(on){
+  const fr = lang === "fr";
+  return `<div class="jswitch" role="tablist">${[["journey", fr ? "Mon parcours" : "My journey"], ["notes", fr ? "Leçons & notes" : "Lessons & notes"]].map(([k, l]) => `<button role="tab" aria-selected="${on===k}" data-tabgo="${k}">${l}</button>`).join("")}</div>`;
+}
 function viewNotes(){
   const T_ = t(); if(!NT_E) NT_E = NT_BLANK();
   if(NT === null){ ntLoad(); }
@@ -3448,7 +3462,7 @@ function viewNotes(){
     .sort((a,b) => String(b.created_at||"9").localeCompare(String(a.created_at||"9")));
   const kindL = k => (T_.ntKinds.find(x => x[0] === k) || T_.ntKinds[1])[1];
   const E = NT_E;
-  return `<section class="stack"><h1>${T_.ntTitle}</h1><p class="muted">${T_.ntSub}</p><p class="muted small">${T_.ntPriv}</p></section>
+  return `${jSwitch("notes")}<section class="stack"><h1>${T_.ntTitle}</h1><p class="muted">${T_.ntSub}</p><p class="muted small">${T_.ntPriv}</p></section>
     ${NT_MSG ? `<p class="panel nt-ok" role="status">${NT_MSG}</p>` : ""}
     <section class="panel stack" id="ntForm"><h2>${E.id ? T_.ntEdit : T_.ntNew}</h2>
       <div class="seg" role="radiogroup">${T_.ntKinds.map(([k,l]) => `<button type="button" role="radio" aria-pressed="${E.kind===k}" data-ntk="${k}">${l}</button>`).join("")}</div>
@@ -4534,7 +4548,7 @@ function bindFeedback(){
 /* ---------- Admin: lessons learned journal (gd_notes) ---------- */
 let admNotes = null, admNotesQ = "";
 const NJ_URL = "https://growthday.cc/cohort/notes.html";
-const NJ_KIND = {lesson:"💡 Lesson learned", note:"📝 Personal note", quote:"📖 Quote / scripture", action:"🎯 Action"};
+const NJ_KIND = {lesson:"💡 Lesson learned", note:"📝 Personal note", quote:"📖 Quote / scripture", action:"🎯 Action", prayer:"🙏 Prayer & gratitude", win:"🏆 Win / answered prayer"};
 function notesView(){
   if(!admNotes) return `<section class="panel"><p class="muted">Loading the journal…</p></section>`;
   const q = admNotesQ.trim().toLowerCase();
