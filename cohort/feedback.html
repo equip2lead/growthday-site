@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Growth Day Evaluation</title>
+<meta name="description" content="Growth Day 6-week cohort: final evaluation and feedback.">
+<meta name="theme-color" content="#121729">
+<link rel="icon" href="https://growthday.cc/growing-flame.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --text:#1C2340; --muted:#5B6480; --bg:#F3F6FB; --surface:#FFFFFF; --line:#D6DDEA; --fill:#EEF0F4;
+  --ember:#E8890C; --ember-text:#A35F00; --glow:#FFC94D; --leaf:#2F855A; --danger:#B42318; --navy:#121729;
+  --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 18px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --text:#EEF1F8; --muted:#A3ACC4; --bg:#121729; --surface:#1C2340; --line:#2E3758; --fill:#252D4D; --ember-text:#FFB547; }
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 48px}
+.top{background:var(--navy);color:#fff;padding:18px 0 26px;margin-bottom:-14px}
+.top .wrap{padding-bottom:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px/1 var(--display);color:#fff;text-decoration:none}
+.brand img{width:30px;height:30px}
+.langs{display:flex;background:rgba(255,255,255,.1);border-radius:99px;padding:3px}
+.langs button{border:0;background:transparent;color:#C9D1E8;font:600 13px/1 var(--body);padding:8px 12px;border-radius:99px;cursor:pointer;min-height:36px}
+.langs button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+h1{font:700 26px/1.2 var(--display);margin:22px 0 6px;letter-spacing:-.3px}
+.lead{color:#C9D1E8;margin:0;font-size:15px}
+.card{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:18px;margin-top:14px}
+.card h2{font:700 17px/1.3 var(--display);margin:0 0 4px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--fill);color:var(--muted);font:700 12px/1 var(--body);margin-right:8px;vertical-align:2px}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 6px}
+input[type=text],input[type=tel],textarea{width:100%;background:var(--surface);color:var(--text);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:400 16px/1.45 var(--body)}
+input:focus,textarea:focus{outline:none;border-color:var(--ember);box-shadow:0 0 0 3px color-mix(in srgb,var(--ember) 22%,transparent)}
+textarea{resize:vertical;min-height:90px}
+.stars{display:flex;gap:6px}
+.stars button{border:0;background:none;font-size:34px;line-height:1;cursor:pointer;padding:4px;color:var(--line);min-width:44px;min-height:44px}
+.stars button.on{color:var(--ember)}
+.stars.sm button{font-size:24px;min-width:36px;min-height:36px;padding:2px}
+.rate-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.rate-row:first-of-type{border-top:0}
+.rate-row span{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:99px;padding:9px 14px;font:500 14px/1.2 var(--body);cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{border-color:var(--ember);background:color-mix(in srgb,var(--ember) 12%,var(--surface));color:var(--ember-text);font-weight:600}
+.area{margin-top:6px}
+.area b{display:block;font-size:15px}
+.area small{color:var(--muted)}
+.big{font:800 34px/1 var(--display);color:var(--ember)}
+.big span{font:600 15px var(--body);color:var(--muted)}
+.sl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:9px;padding:0;margin:12px 0 4px;background:linear-gradient(90deg,var(--ember) var(--p,50%),var(--fill) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--ember);box-shadow:0 3px 8px rgba(0,0,0,.2);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--ember);cursor:pointer}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:0 6px}
+.nps{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+.nps button{border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:10px 0;font:600 14px/1 var(--body);cursor:pointer;min-height:42px}
+.nps button[aria-pressed="true"]{background:var(--ember);border-color:var(--ember);color:#fff}
+.nps-l{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:14px;text-align:center;cursor:pointer;color:var(--muted);font-size:14px;margin-top:10px;display:block}
+.drop b{color:var(--ember-text)}
+.drop input{display:none}
+.files{list-style:none;padding:0;margin:10px 0 0}
+.files li{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--fill);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:14px}
+.files li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files button{border:0;background:none;color:var(--danger);font-size:18px;cursor:pointer;min-width:36px;min-height:36px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:14px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--ember)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:700 16px/1 var(--display);cursor:pointer;background:var(--ember);color:#fff;margin-top:18px;box-shadow:0 8px 18px -8px rgba(232,137,12,.7)}
+.btn:disabled{opacity:.6;cursor:default}
+.msg{margin:10px 0 0;font-size:14px}
+.msg.err{color:var(--danger)} .msg.ok{color:var(--leaf)}
+.done{text-align:center;padding:30px 18px}
+.done .ic{font-size:54px}
+.done h2{font:700 22px/1.3 var(--display);margin:10px 0 6px}
+.done a{color:var(--ember-text);font-weight:600}
+.hello{background:color-mix(in srgb,var(--ember) 10%,var(--surface));border-radius:14px;padding:12px 14px;font-size:15px}
+.req{color:var(--danger)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.jl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);border:1.5px dashed var(--ember)}
+.jl .ic{font-size:30px}.jl small{color:var(--muted);font-size:14px}.jl .go{margin-left:auto;font-size:22px;color:var(--ember-text)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="bar"><a class="brand" href="/cohort/"><img src="https://growthday.cc/growing-flame.png" alt="">Growth Day</a>
+    <div class="langs" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="fr">FR</button></div></div>
+  <h1 id="title"></h1><p class="lead" id="lead"></p>
+</div></header>
+<main class="wrap" id="main" aria-live="polite"></main>
+
+<script>
+const API = "https://vjnzvrhbzaqmzneirmjq.supabase.co/rest/v1/rpc/";
+const STORE = "https://vjnzvrhbzaqmzneirmjq.supabase.co/storage/v1/object/gd-feedback/";
+const KEY = "sb_publishable_9VeRvV8JyE7SGTz1t85XSQ_6k_Ayvkd";
+const get = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+const set = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = s => document.querySelector(s);
+
+const AREAS = {
+  en:["Personal / inner growth","Spiritual growth","Relational growth","Mental / intellectual growth","Professional / career growth","Financial growth","Physical growth","Social / community growth","Vision / goals"],
+  fr:["Croissance personnelle / intérieure","Croissance spirituelle","Croissance relationnelle","Croissance mentale / intellectuelle","Croissance professionnelle","Croissance financière","Croissance physique","Croissance sociale / communautaire","Vision / objectifs"],
+};
+const ICON = ["🌱","🙏","❤️","🧠","💼","💰","💪","🤝","🎯"];
+const T = {
+  en:{ title:"Your Growth Day evaluation", lead:"Six weeks, 42 days of growth. Tell us how it went: it takes 5 minutes and helps us make the next cohort even better.",
+    hello:n=>`Hello ${n}! Your answers are linked to your Growth Day account.`,
+    who:"About you", name:"Your name", phone:"Your WhatsApp number", phoneHint:"With the country code, for example 237 6XX XXX XXX.",
+    q1:"How would you rate your Growth Day journey overall?",
+    q2:"Your growth", q2h:"Where are you now in your two areas, from 1 to 10?", started:s=>`You started at ${s}/10`, growth:"How much did you grow overall?",
+    q3:"What helped you most?", q3h:"Choose as many as you like.",
+    helped:[["audio","🎧 The daily audio teaching"],["whatsapp","📲 The WhatsApp messages"],["card","✅ The 1% Card"],["score","📊 The Sunday Growth Score"],["seminars","🎙️ The live seminars"],["app","📱 The app"],["partner","🤝 My growth partner / triad"],["plan","🧭 My growth plan"]],
+    q4:"Rate each part", q4h:"1 star = poor, 5 stars = excellent. Skip what you didn't use.",
+    parts:[["audio","Daily audio teaching"],["app","The app"],["whatsapp","WhatsApp messages"],["card","The 1% Card"],["seminars","Live seminars (Telegram)"],["payment","Payment (Mobile Money / card)"]],
+    q5:"The biggest change in you", q5h:"What is different in your life after these six weeks?",
+    q6:"Your notes and lessons learned", q6h:"Write what you learned, or upload photos or a PDF of your notebook. Dr. Denis will read them.",
+    upload:"<b>Add photos or a PDF</b> of your notes<br><small>Up to 5 files, 10 MB each</small>", tooBig:"This file is too big (10 MB maximum).", badType:"Please choose a photo (JPG, PNG) or a PDF.", tooMany:"5 files maximum.",
+    q7:"What should we improve?", q7h:"Be honest: what was hard, confusing or missing?",
+    q8:"Would you recommend Growth Day to a friend?", q8l:["Not at all","Absolutely"],
+    q9:"Your testimony", q9h:"In a few sentences, your growth story. It may encourage the next cohort.", share:"You may share my testimony on the Growth Day page and with the next cohort (first name only).",
+    q10:"What's next for you?", q10h:"We will contact you about what interests you.",
+    next:[["cohort","🔥 Join the next cohort"],["coaching","🧭 Personal coaching"],["leadership","🎓 Leadership training"],["guide","🤝 Guide a group as a volunteer"],["org","⛪ Bring Growth Day to my church or organisation"]],
+    send:"Send my evaluation", sending:"Sending…", uploading:(i,n)=>`Uploading file ${i} of ${n}…`,
+    needName:"Please write your name and your WhatsApp number.", needOverall:"Please give your overall rating (question 1).", err:"Something went wrong. Check your connection and try again.",
+    thanks:"Thank you!", thanksP:"Your evaluation has been received. Thank you for walking these 42 days with us. Keep growing 1% every day. 🔥",
+    edit:"Change my answers", back:"Back to the Growth Day app", saved:"(saved)",
+    jl:"Your notes and lessons learned", jlSub:"They have their own place: open your Lessons Learned Journal to write them or add photos of your notebook." },
+  fr:{ title:"Votre évaluation Growth Day", lead:"Six semaines, 42 jours de croissance. Dites-nous comment cela s'est passé : 5 minutes suffisent, et vous nous aidez à rendre la prochaine cohorte encore meilleure.",
+    hello:n=>`Bonjour ${n} ! Vos réponses sont liées à votre compte Growth Day.`,
+    who:"Vous", name:"Votre nom", phone:"Votre numéro WhatsApp", phoneHint:"Avec l'indicatif du pays, par exemple 237 6XX XXX XXX.",
+    q1:"Dans l'ensemble, comment évaluez-vous votre parcours Growth Day ?",
+    q2:"Votre croissance", q2h:"Où en êtes-vous maintenant dans vos deux domaines, de 1 à 10 ?", started:s=>`Vous avez commencé à ${s}/10`, growth:"Dans l'ensemble, combien avez-vous grandi ?",
+    q3:"Qu'est-ce qui vous a le plus aidé ?", q3h:"Choisissez autant de réponses que vous voulez.",
+    helped:[["audio","🎧 L'enseignement audio du jour"],["whatsapp","📲 Les messages WhatsApp"],["card","✅ La carte 1 %"],["score","📊 Le bilan du dimanche"],["seminars","🎙️ Les séminaires en direct"],["app","📱 L'application"],["partner","🤝 Mon partenaire / ma triade"],["plan","🧭 Mon plan de croissance"]],
+    q4:"Évaluez chaque élément", q4h:"1 étoile = faible, 5 étoiles = excellent. Passez ce que vous n'avez pas utilisé.",
+    parts:[["audio","L'enseignement audio du jour"],["app","L'application"],["whatsapp","Les messages WhatsApp"],["card","La carte 1 %"],["seminars","Les séminaires en direct (Telegram)"],["payment","Le paiement (Mobile Money / carte)"]],
+    q5:"Le plus grand changement en vous", q5h:"Qu'est-ce qui est différent dans votre vie après ces six semaines ?",
+    q6:"Vos notes et leçons apprises", q6h:"Écrivez ce que vous avez appris, ou ajoutez des photos ou un PDF de votre carnet. Le Dr Denis les lira.",
+    upload:"<b>Ajoutez des photos ou un PDF</b> de vos notes<br><small>Jusqu'à 5 fichiers, 10 Mo chacun</small>", tooBig:"Ce fichier est trop lourd (10 Mo maximum).", badType:"Choisissez une photo (JPG, PNG) ou un PDF.", tooMany:"5 fichiers maximum.",
+    q7:"Que devons-nous améliorer ?", q7h:"Soyez honnête : qu'est-ce qui a été difficile, confus ou qui a manqué ?",
+    q8:"Recommanderiez-vous Growth Day à un ami ?", q8l:["Pas du tout","Absolument"],
+    q9:"Votre témoignage", q9h:"En quelques phrases, votre histoire de croissance. Elle peut encourager la prochaine cohorte.", share:"Vous pouvez partager mon témoignage sur la page Growth Day et avec la prochaine cohorte (prénom seulement).",
+    q10:"Et maintenant ?", q10h:"Nous vous contacterons pour ce qui vous intéresse.",
+    next:[["cohort","🔥 Rejoindre la prochaine cohorte"],["coaching","🧭 Un coaching personnel"],["leadership","🎓 Une formation en leadership"],["guide","🤝 Accompagner un groupe comme bénévole"],["org","⛪ Amener Growth Day dans mon église ou mon organisation"]],
+    send:"Envoyer mon évaluation", sending:"Envoi…", uploading:(i,n)=>`Envoi du fichier ${i} sur ${n}…`,
+    needName:"Écrivez votre nom et votre numéro WhatsApp.", needOverall:"Donnez votre note globale (question 1).", err:"Un problème est survenu. Vérifiez votre connexion et réessayez.",
+    thanks:"Merci !", thanksP:"Votre évaluation a bien été reçue. Merci d'avoir marché ces 42 jours avec nous. Continuez à grandir de 1 % chaque jour. 🔥",
+    edit:"Modifier mes réponses", back:"Revenir à l'application Growth Day", saved:"(enregistré)",
+    jl:"Vos notes et leçons apprises", jlSub:"Elles ont leur propre espace : ouvrez votre journal de leçons apprises pour les écrire ou ajouter des photos de votre carnet." },
+};
+const qs = new URLSearchParams(location.search);
+let lang = qs.get("lang") === "fr" || qs.get("lang") === "en" ? qs.get("lang") : (get("gd_lang") === "fr" ? "fr" : (navigator.language||"").startsWith("fr") ? "fr" : "en");
+const token = get("gd_token");
+let me = null;          // prefill for a signed-in participant
+let F = { overall:0, recommend:null, now1:null, now2:null, ratings:{}, helped:[], next:[], change:"", notes:"", improve:"", testimony:"", share_ok:false, name:"", phone:"", files:[] };
+let pending = [];       // File objects not uploaded yet
+let doneView = false;
+const t = () => T[lang];
+
+async function rpc(fn, args){
+  const r = await fetch(API + fn, {method:"POST", headers:{"Content-Type":"application/json", apikey:KEY, Authorization:"Bearer "+KEY}, body:JSON.stringify(args)});
+  const txt = await r.text(); let d = null; try{ d = txt ? JSON.parse(txt) : null; }catch(e){}
+  if(!r.ok) throw new Error((d && d.message) || "network");
+  return d;
+}
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)));
+const OK_TYPES = ["image/jpeg","image/png","image/webp","image/heic","image/heif","application/pdf"];
+async function upload(file){
+  const ext = (file.name.split(".").pop() || "").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5) || (file.type === "application/pdf" ? "pdf" : "jpg");
+  const base = file.name.replace(/\.[^.]*$/,"").normalize("NFD").replace(/[^A-Za-z0-9_-]+/g,"-").replace(/^-+|-+$/g,"").slice(0,50) || "note";
+  const path = `${uuid()}/${base}.${ext}`;
+  const r = await fetch(STORE + path, {method:"POST", headers:{apikey:KEY, Authorization:"Bearer "+KEY, "Content-Type": file.type || "application/octet-stream", "x-upsert":"false"}, body:file});
+  if(!r.ok) throw new Error("upload");
+  return {path, name:file.name.slice(0,120), type:file.type, size:file.size};
+}
+
+function stars(id, val, small){
+  return `<div class="stars ${small?"sm":""}" role="radiogroup" data-stars="${id}">${[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${val===i}" aria-label="${i}/5" class="${i<=val?"on":""}" data-v="${i}">★</button>`).join("")}</div>`;
+}
+function slider(id, val, label, sub){
+  const v = val || 5;
+  return `<div class="area"><div class="sl-head"><div><b>${label}</b>${sub?`<small>${sub}</small>`:""}</div><div class="big"><span data-out="${id}">${val?val:"–"}</span><span> / 10</span></div></div>
+    <input type="range" min="1" max="10" step="1" value="${v}" data-range="${id}" aria-label="${esc(label)}" style="--p:${(v-1)/9*100}%">
+    <div class="ticks">${Array.from({length:10},(_,i)=>`<span>${i+1}</span>`).join("")}</div></div>`;
+}
+function chips(key, list){
+  return `<div class="chips">${list.map(([k,l])=>`<button type="button" class="chip" aria-pressed="${F[key].includes(k)}" data-chip="${key}" data-k="${k}">${esc(l)}</button>`).join("")}</div>`;
+}
+
+function render(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  $("#title").textContent = t().title; $("#lead").textContent = t().lead;
+  const T_ = t();
+  if(doneView){
+    $("#main").innerHTML = `<section class="card done"><div class="ic">🎉</div><h2>${T_.thanks}</h2><p>${T_.thanksP}</p>
+      <p><button class="chip" id="again">${T_.edit}</button></p><p><a href="/cohort/notes.html?lang=${lang}">📓 ${T_.jl} →</a></p><p><a href="/cohort/">${T_.back} →</a></p></section>`;
+    $("#again").onclick = () => { doneView = false; render(); window.scrollTo(0,0); };
+    return;
+  }
+  const a1 = me && me.area1, a2 = me && me.area2;
+  let n = 0; const N = () => `<span class="n">${++n}</span>`;
+  $("#main").innerHTML = `
+  ${me ? `<p class="hello card">👋 ${esc(T_.hello((me.name||"").split(/\s+/)[0]))}</p>` : `
+  <section class="card"><h2>${T_.who}</h2>
+    <label class="f" for="nm">${T_.name} <span class="req">*</span></label><input type="text" id="nm" autocomplete="name" maxlength="120" value="${esc(F.name)}">
+    <label class="f" for="ph">${T_.phone} <span class="req">*</span></label><input type="tel" id="ph" autocomplete="tel" inputmode="tel" maxlength="20" value="${esc(F.phone)}">
+    <p class="hint" style="margin-top:6px">${T_.phoneHint}</p></section>`}
+  <section class="card"><h2>${N()}${T_.q1} <span class="req">*</span></h2>${stars("overall", F.overall)}</section>
+  <section class="card"><h2>${N()}${T_.q2}</h2>
+    ${a1 && a2 ? `<p class="hint">${T_.q2h}</p>
+      ${slider("now1", F.now1, `${ICON[a1-1]} ${AREAS[lang][a1-1]}`, me.start1 ? T_.started(me.start1) : "")}
+      <div style="height:14px"></div>
+      ${slider("now2", F.now2, `${ICON[a2-1]} ${AREAS[lang][a2-1]}`, me.start2 ? T_.started(me.start2) : "")}`
+    : slider("now1", F.now1, T_.growth, "")}</section>
+  <section class="card"><h2>${N()}${T_.q3}</h2><p class="hint">${T_.q3h}</p>${chips("helped", T_.helped)}</section>
+  <section class="card"><h2>${N()}${T_.q4}</h2><p class="hint">${T_.q4h}</p>
+    ${T_.parts.map(([k,l])=>`<div class="rate-row"><span>${esc(l)}</span>${stars("r_"+k, F.ratings[k]||0, true)}</div>`).join("")}</section>
+  <section class="card"><h2>${N()}${T_.q5}</h2><p class="hint">${T_.q5h}</p><textarea id="change" maxlength="3000" aria-label="${esc(T_.q5)}">${esc(F.change)}</textarea></section>
+  <a class="card jl" href="/cohort/notes.html?lang=${lang}"><span class="ic">📓</span><span><b>${T_.jl}</b><br><small>${T_.jlSub}</small></span><span class="go">→</span></a>
+  <section class="card"><h2>${N()}${T_.q7}</h2><p class="hint">${T_.q7h}</p><textarea id="improve" maxlength="3000" aria-label="${esc(T_.q7)}">${esc(F.improve)}</textarea></section>
+  <section class="card"><h2>${N()}${T_.q8}</h2>
+    <div class="nps" role="radiogroup">${Array.from({length:11},(_,i)=>`<button type="button" role="radio" aria-pressed="${F.recommend===i}" data-nps="${i}">${i}</button>`).join("")}</div>
+    <div class="nps-l"><span>${T_.q8l[0]}</span><span>${T_.q8l[1]}</span></div></section>
+  <section class="card"><h2>${N()}${T_.q9}</h2><p class="hint">${T_.q9h}</p><textarea id="testimony" maxlength="1200" aria-label="${esc(T_.q9)}">${esc(F.testimony)}</textarea>
+    <label class="check"><input type="checkbox" id="share" ${F.share_ok?"checked":""}><span>${T_.share}</span></label></section>
+  <section class="card"><h2>${N()}${T_.q10}</h2><p class="hint">${T_.q10h}</p>${chips("next", T_.next)}</section>
+  <p class="msg err" id="msg" role="alert"></p>
+  <button class="btn" id="send">${T_.send}</button>`;
+  bind();
+}
+function collect(){
+  const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; };
+  ["change","notes","improve","testimony"].forEach(k => { const x = v(k); if(x !== undefined) F[k] = x; });
+  if(v("nm") !== undefined) F.name = v("nm").trim();
+  if(v("ph") !== undefined) F.phone = v("ph").trim();
+  const sh = document.getElementById("share"); if(sh) F.share_ok = sh.checked;
+}
+function bind(){
+  document.querySelectorAll("[data-stars]").forEach(g => g.querySelectorAll("button").forEach(b => b.onclick = () => {
+    const id = g.dataset.stars, val = +b.dataset.v;
+    if(id === "overall") F.overall = val; else F.ratings[id.slice(2)] = val;
+    g.querySelectorAll("button").forEach(x => { const on = +x.dataset.v <= val; x.classList.toggle("on", on); x.setAttribute("aria-checked", +x.dataset.v === val); });
+  }));
+  document.querySelectorAll("[data-range]").forEach(r => r.oninput = () => {
+    F[r.dataset.range] = +r.value; document.querySelector(`[data-out="${r.dataset.range}"]`).textContent = r.value;
+    r.style.setProperty("--p", ((r.value-1)/9*100)+"%");
+  });
+  document.querySelectorAll("[data-chip]").forEach(b => b.onclick = () => {
+    const key = b.dataset.chip, k = b.dataset.k;
+    F[key] = F[key].includes(k) ? F[key].filter(x => x !== k) : F[key].concat(k);
+    b.setAttribute("aria-pressed", F[key].includes(k));
+  });
+  document.querySelectorAll("[data-nps]").forEach(b => b.onclick = () => {
+    F.recommend = +b.dataset.nps; document.querySelectorAll("[data-nps]").forEach(x => x.setAttribute("aria-pressed", +x.dataset.nps === F.recommend));
+  });
+  const fi = $("#file"); if(fi) fi.onchange = e => {
+    const m = $("#fmsg"); m.textContent = "";
+    for(const f of e.target.files){
+      if(F.files.length + pending.length >= 5){ m.textContent = t().tooMany; break; }
+      if(f.size > 10*1024*1024){ m.textContent = t().tooBig; continue; }
+      if(f.type && !OK_TYPES.includes(f.type)){ m.textContent = t().badType; continue; }
+      pending.push(f);
+    }
+    collect(); const y = window.scrollY; render(); window.scrollTo(0, y);
+  };
+  document.querySelectorAll("[data-rmp]").forEach(b => b.onclick = () => { pending.splice(+b.dataset.rmp,1); collect(); const y = window.scrollY; render(); window.scrollTo(0,y); });
+  document.querySelectorAll("[data-rmf]").forEach(b => b.onclick = () => { F.files.splice(+b.dataset.rmf,1); collect(); const y = window.scrollY; render(); window.scrollTo(0,y); });
+  $("#send").onclick = submit;
+}
+async function submit(){
+  collect();
+  const m = $("#msg"), b = $("#send"); m.textContent = "";
+  if(!me && (!F.name || F.phone.replace(/\D/g,"").length < 8)){ m.textContent = t().needName; document.getElementById("nm").focus(); return; }
+  if(!F.overall){ m.textContent = t().needOverall; window.scrollTo({top: document.querySelector('[data-stars="overall"]').getBoundingClientRect().top + window.scrollY - 120, behavior:"smooth"}); return; }
+  b.disabled = true; b.textContent = t().sending;
+  try{
+    for(let i=0; i<pending.length; i++){ b.textContent = t().uploading(i+1, pending.length); F.files.push(await upload(pending[i])); }
+    pending = [];
+    const p = { lang, overall:F.overall, recommend:F.recommend, now1:F.now1, now2:F.now2, ratings:F.ratings, helped:F.helped, next:F.next,
+      change:F.change, notes:F.notes, improve:F.improve, testimony:F.testimony, share_ok:F.share_ok, files:F.files, name:F.name, phone:F.phone.replace(/\D/g,"") };
+    await rpc("gd_feedback_submit", {p_token: token || null, p});
+    set("gd_eval_done", "1");
+    doneView = true; render(); window.scrollTo(0,0);
+  }catch(e){
+    b.disabled = false; b.textContent = t().send; m.textContent = t().err;
+  }
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { collect(); lang = b.dataset.lang; set("gd_lang", lang); render(); });
+
+(async () => {
+  if(token && /^[0-9a-f-]{36}$/i.test(token)){
+    try{
+      me = await rpc("gd_feedback_me", {p_token: token});
+      if(me && !qs.get("lang") && me.lang) lang = me.lang === "fr" ? "fr" : "en";
+      const f = me && me.feedback;
+      if(f){ Object.assign(F, { overall:f.overall||0, recommend:f.recommend, now1:f.now1, now2:f.now2, ratings:f.ratings||{}, helped:f.helped||[], next:f.next||[],
+        change:f.change||"", notes:f.notes||"", improve:f.improve||"", testimony:f.testimony||"", share_ok:!!f.share_ok, files:f.files||[] }); }
+      else if(me && me.testimony) F.testimony = me.testimony;
+    }catch(e){ me = null; }
+  }
+  render();
+})();
+</script>
+</body>
+</html>
